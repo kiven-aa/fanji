@@ -17,26 +17,28 @@ public interface NoteService extends IService<Note> {
     /**
      * // 新增/修改笔记（区分草稿和正式笔记）
      * @param note
-     * @param userId
+     * @param userName
      * @return
      */
-    public boolean saveOrUpdateNote(Note note, Long userId);
+    public boolean saveOrUpdateNote(Note note, String userName);
 
     /**
      * 分页查询用户的笔记（未删除）
      * @param page
-     * @param userId
+     * @param userName
      * @param isDraft
      * @return
      */
-    public Page<Note> pageNote(Page<Note> page, Long userId, Integer isDraft);
+    public Page<Note> pageNote(Page<Note> page, String userName, Integer isDraft);
+
+    public Note getNoteDetail(Long noteId, String userName);
 
     /**
      * 逻辑删除笔记（不物理删除）
      * @param noteId
-     * @param userId
+     * @param userName
      * @return
      */
-    public boolean removeNote(Long noteId, Long userId);
+    public boolean removeNote(Long noteId, String userName);
 
 }

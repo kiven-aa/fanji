@@ -17,5 +17,5 @@ public interface UserService extends IService<User> {
     Result<Map> login(String username, String password);
 
     // 根据ID查询用户信息
-    Result<User> getUserById(Long id);
+    User getUserByUserName(String userName);
 }

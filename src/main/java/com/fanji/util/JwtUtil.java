@@ -6,7 +6,9 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -23,6 +25,13 @@ public class JwtUtil {
 
     @Value("${jwt.expiration}")
     private long expiration; // 过期时间（毫秒）
+
+    /**
+     * 辅助方法：从请求头提取 Token 再从token获取用户名
+     */
+    public String getUsername(String requestToken) {
+        return extractUsername(requestToken.substring(6));
+    }
 
     /**
      * 从 Token 中获取用户名（或用户唯一标识）
@@ -90,5 +99,18 @@ public class JwtUtil {
     public Boolean validateToken(String token, UserDetails userDetails) {
         final String username = extractUsername(token);
         return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
+    }
+
+    public static void main(String[] args) {
+        String secret = "14254678567fhggjjj";
+        String testToken = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ6amYiLCJleHAiOjE3NjM1NTM1ODMsImlhdCI6MTc2MzU0OTk4M30.arq2SuyadScEyr97HRFkoX743C6zo1Cl9ZV9KqTjp4g";
+        try {
+            Claims body = Jwts.parser().setSigningKey(secret).parseClaimsJws(testToken).getBody();
+            System.out.println(body.getSubject());
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+
+
     }
 }

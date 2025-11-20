@@ -106,6 +106,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
         // 3. 返回 Token（前端需存储 Token，后续请求携带）
         Map<String, String> resultMap = new HashMap<>();
+        resultMap.put("userName", userDetails.getUsername());
         resultMap.put("token", token);
         resultMap.put("tokenPrefix", "Bearer"); // 告知前端 Token 前缀
         return Result.success(resultMap);
@@ -115,12 +116,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      * 根据ID查询用户信息
      */
     @Override
-    public Result<User> getUserById(Long id) {
-        User user = userMapper.selectById(id);
-        if (user == null || user.getDeletedAt() != null) {
-            return Result.error("用户不存在");
-        }
-        user.setPassword(null); // 隐藏密码
-        return Result.success(user);
+    public User getUserByUserName(String userName) {
+        User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getUsername, userName));
+        return user;
     }
 }

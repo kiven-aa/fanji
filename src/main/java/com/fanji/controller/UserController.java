@@ -46,12 +46,12 @@ public class UserController {
     }
 
     /**
-     * 根据ID查询用户信息
+     * 根据用户名查询用户信息
      * 请求方式：GET
      * 请求路径：/api/user/{id}
      */
-    @GetMapping("/{id}")
-    public Result<User> getUserById(@NotNull(message = "用户ID不能为空") @PathVariable Long id) {
-        return userService.getUserById(id);
+    @GetMapping("/{username}")
+    public Result<User> getUserById(@NotNull(message = "用户名不能为空") @PathVariable String username) {
+        return Result.success(userService.getUserByUserName(username));
     }
 }

@@ -32,7 +32,7 @@ mybatis-plus:
 
 # JWT 配置
 jwt:
-  secret: your-secret-key-32bytes-long-12345678 # 密钥（至少 256 位，建议 32 个字符以上，生产环境用更复杂的密钥）
+  secret: 14254678567fhggjjj # 密钥（至少 256 位，建议 32 个字符以上，生产环境用更复杂的密钥）
   expiration: 3600000 # Token 过期时间（1 小时，单位：毫秒）
   header: Authorization # 请求头中携带 Token 的字段名（前端需在请求头添加：Authorization: Bearer xxx）
   prefix: Bearer # Token 前缀（与 header 配合，格式：Bearer xxx）

@@ -29,9 +29,8 @@ public class NoteController {
     // 新增/修改笔记
     @PostMapping("/save")
     public Result saveOrUpdate(@RequestBody Note note, @RequestHeader("Authorization") String token) {
-        Long userId = 1L;
-        jwtUtil.extractUsername(token);
-        boolean success = noteService.saveOrUpdateNote(note, userId);
+        jwtUtil.getUsername(token);
+        boolean success = noteService.saveOrUpdateNote(note, jwtUtil.getUsername(token));
         return success ? Result.success("操作成功") : Result.error("操作失败");
     }
 
@@ -42,31 +41,23 @@ public class NoteController {
             @RequestParam(defaultValue = "10") Integer pageSize,
             @RequestParam(required = false) Integer isDraft,
             @RequestHeader("Authorization") String token) {
-        Long userId = 1L;
-//        Long userId = JwtUtil.getUserIdFromToken(token);
-        Page<Note> page = noteService.pageNote(new Page<>(pageNum, pageSize), userId, isDraft);
+        String username = jwtUtil.getUsername(token);
+        Page<Note> page = noteService.pageNote(new Page<>(pageNum, pageSize), username, isDraft);
         return Result.success(page);
     }
 
     // 删除笔记
     @GetMapping("/delete/{noteId}")
     public Result deleteNote(@PathVariable Long noteId, @RequestHeader("Authorization") String token) {
-        Long userId = 1L;
-//        Long userId = JwtUtil.getUserIdFromToken(token);
-        boolean success = noteService.removeNote(noteId, userId);
+        String username = jwtUtil.getUsername(token);
+        boolean success = noteService.removeNote(noteId, username);
         return success ? Result.success("删除成功") : Result.error("删除失败");
     }
 
     // 查看笔记详情
     @GetMapping("/{noteId}")
     public Result<Note> getNoteDetail(@PathVariable Long noteId, @RequestHeader("Authorization") String token) {
-        Long userId = 1L;
-//        Long userId = JwtUtil.getUserIdFromToken(token);
-        Note note = noteService.lambdaQuery()
-                .eq(Note::getId, noteId)
-                .eq(Note::getUserId, userId)
-                .eq(Note::getIsDeleted, 0)
-                .one();
-        return note != null ? Result.success(note) : Result.error("笔记不存在或已删除");
+        String username = jwtUtil.getUsername(token);
+        return Result.success(noteService.getNoteDetail(noteId, username));
     }
 }
